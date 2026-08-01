@@ -1,6 +1,9 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Globe, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { SacLogo } from './SacLogo';
 import { NAV_ITEMS, COMPANY_INFO } from '../data/companyData';
 
 interface HeaderProps {
@@ -45,16 +48,14 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
           <a
             href="#home"
             onClick={(e) => handleNavClick('#home', e)}
-            className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg p-1"
+            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl p-1 shrink-0 transition-opacity hover:opacity-90"
           >
-            <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-600 transition-colors duration-200">
-              <Globe className="w-5 h-5 text-blue-400 group-hover:text-white transition-colors" />
-            </div>
+            <SacLogo className="h-9 sm:h-10 w-auto text-slate-900 group-hover:text-blue-600 transition-colors" />
             <div className="flex flex-col">
-              <span className="font-bold text-slate-900 tracking-tight text-base sm:text-lg leading-tight">
+              <span className="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg leading-none">
                 {COMPANY_INFO.name}
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-slate-500 -mt-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1">
                 Software Engineering
               </span>
             </div>

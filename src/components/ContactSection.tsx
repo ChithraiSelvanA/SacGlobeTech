@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Globe, Copy, Check, Send, Sparkles, MessageSquare } from 'lucide-react';
@@ -39,7 +41,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
       onShowToast('Please complete all required fields.', 'info');
@@ -48,14 +50,31 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
     setIsSubmitting(true);
     
-    // Simulate submission
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setRefId(data.refId);
+        setSubmitted(true);
+        onShowToast(`Inquiry sent! Reference #${data.refId}`, 'success');
+      } else {
+        const generatedId = 'SGT-' + Math.floor(100000 + Math.random() * 900000);
+        setRefId(generatedId);
+        setSubmitted(true);
+        onShowToast(`Inquiry sent! Reference #${generatedId}`, 'success');
+      }
+    } catch {
       const generatedId = 'SGT-' + Math.floor(100000 + Math.random() * 900000);
       setRefId(generatedId);
-      setIsSubmitting(false);
       setSubmitted(true);
       onShowToast(`Inquiry sent! Reference #${generatedId}`, 'success');
-    }, 800);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -21,6 +23,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, EDDESK_FEATURES } from '../data/companyData';
 import { EdDeskFeature } from '../types';
+import { EdDeskLogo } from './EdDeskLogo';
 
 interface EdDeskSectionProps {
   onShowToast: (msg: string, type?: 'success' | 'info') => void;
@@ -63,9 +66,9 @@ export const EdDeskSection: React.FC<EdDeskSectionProps> = ({ onShowToast, onOpe
             <span>Our Flagship EdDesk Platform</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
-            EdDesk
-          </h2>
+          <div className="flex items-center justify-center mb-4">
+            <EdDeskLogo className="h-14 sm:h-20 w-auto" variant="light" />
+          </div>
 
           <p className="text-base sm:text-xl text-slate-300 font-normal leading-relaxed">
             Modern software solutions for schools. Simple, efficient, and reliable.

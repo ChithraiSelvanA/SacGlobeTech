@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'motion/react';
 import { Cpu, Layers, TrendingUp, ShieldCheck, Compass, Handshake } from 'lucide-react';

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" fill="none">
+  <defs>
+    <linearGradient id="edRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+    <linearGradient id="deskDesk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+  </defs>
+
+  <!-- ED Monogram Emblem -->
+  <g transform="translate(10, 10)">
+    <!-- Outer E+D Shape -->
+    <path d="M 20 0 H 75 C 115 0 145 25 145 70 C 145 115 115 140 75 140 H 20 C 9 140 0 131 0 120 V 20 C 0 9 9 0 20 0 Z" fill="url(#edRed)" />
+    <!-- E Inner Cutouts -->
+    <rect x="24" y="24" width="46" height="26" rx="4" fill="#ffffff" />
+    <rect x="24" y="90" width="46" height="26" rx="4" fill="#ffffff" />
+    <!-- D Counter / Inner Badge -->
+    <circle cx="85" cy="70" r="32" fill="#ffffff" />
+    
+    <!-- Card / Document inside D -->
+    <rect x="68" y="52" width="34" height="22" rx="4" fill="#dc2626" />
+    <circle cx="76" cy="60" r="2.5" fill="#ffffff" />
+    <line x1="74" y1="67" x2="94" y2="67" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+    
+    <!-- Desk Table Surface & Legs -->
+    <rect x="42" y="86" width="76" height="8" rx="2" fill="url(#deskDesk)" />
+    <path d="M 52 94 L 46 136 M 106 94 L 114 136" stroke="url(#deskDesk)" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <!-- Typography "EdDesk" -->
+  <g transform="translate(180, 110)">
+    <!-- "Ed" in Red -->
+    <text x="0" y="0" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="78" fill="#dc2626">Ed</text>
+    <!-- "Desk" in Black/Slate-900 -->
+    <text x="105" y="0" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="78" fill="#0f172a">Desk</text>
+  </g>
+</svg>

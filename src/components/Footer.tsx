@@ -1,5 +1,8 @@
+'use client';
+
 import React from 'react';
-import { Globe, ArrowUpRight, Heart, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Heart, ShieldCheck } from 'lucide-react';
+import { SacLogo } from './SacLogo';
 import { COMPANY_INFO } from '../data/companyData';
 
 interface FooterProps {
@@ -16,11 +19,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
           
           {/* Brand Info */}
           <div className="md:col-span-6 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-                <Globe className="w-4 h-4" />
-              </div>
-              <span className="font-bold text-lg text-white tracking-tight">
+            <div className="flex items-center gap-3">
+              <SacLogo className="h-9 w-auto text-white" variant="light" />
+              <span className="font-extrabold text-lg text-white tracking-tight">
                 {COMPANY_INFO.name}
               </span>
             </div>

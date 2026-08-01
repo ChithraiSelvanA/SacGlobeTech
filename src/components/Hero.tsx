@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Sparkles, Code, CheckCircle, ShieldCheck, Zap } from 'lucide-react';
+import { EdDeskLogo } from './EdDeskLogo';
 import { COMPANY_INFO } from '../data/companyData';
 
 interface HeroProps {
@@ -18,13 +21,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/80 border border-blue-200/60 text-blue-700 text-xs sm:text-sm font-semibold mb-8 hover:bg-blue-100/80 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-red-50/90 border border-red-200/80 text-slate-800 text-xs sm:text-sm font-semibold mb-8 hover:bg-red-100/80 transition-colors shadow-2xs"
           >
-            <span className="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Creators of </span>
-            <strong className="font-bold text-blue-950">{COMPANY_INFO.primaryProduct.name}</strong>
-            <span className="text-blue-300 hidden sm:inline">•</span>
-            <span className="text-blue-600 font-normal hidden sm:inline">The Modern School Management Platform</span>
+            <span className="text-slate-500 font-medium">Creators of</span>
+            <EdDeskLogo className="h-6 w-auto" />
+            <span className="text-slate-300 hidden sm:inline">•</span>
+            <span className="text-slate-600 font-medium hidden sm:inline">Modern School Platform</span>
           </motion.div>
 
           {/* Main Headline */}
